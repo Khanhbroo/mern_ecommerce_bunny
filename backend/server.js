@@ -17,6 +17,9 @@ import adminOrderRoutes from "./routes/adminOrderRoutes.js";
 const app = express();
 dotenv.config();
 
+// Trust reverse proxy headers like X-Forwarded-For on Render
+app.set("trust proxy", 1);
+
 const PORT = process.env.PORT || 9000;
 
 app.use(express.json());
